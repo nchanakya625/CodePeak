@@ -1,0 +1,337 @@
+{
+  "metadata": {
+    "project_name": "MyEcommerceApp",
+    "languages": ["Java", "Python"],
+    "total_files": 45,
+    "total_source_files": 38,
+    "total_test_files": 7,
+    "total_lines_of_code": 125000,
+    "analysis_timestamp": "2025-03-09T14:30:00Z",
+    "codepeak_version": "1.0.0",
+    "analysis_options": {
+      "include_test_files": true,
+      "include_test_issues": true,
+      "include_dependency_analysis": true,
+      "generate_visualization": false
+    }
+  },
+
+  "project_structure": {
+    "root_directory": "/Users/dev/projects/ecommerce",
+    "main_directories": [
+      "src/com/store/auth",
+      "src/com/store/payment",
+      "src/com/store/products",
+      "tests/com/store/auth",
+      "tests/com/store/payment"
+    ]
+  },
+
+  "dependencies": {
+    "java_version": "17",
+    "python_version": "3.9",
+    "build_tool": "Maven",
+    "external_dependencies": [
+      {
+        "dependency_id": "DEP_001",
+        "name": "Stripe API",
+        "package": "com.stripe:stripe-java",
+        "version": "20.85.0",
+        "scope": "runtime",
+        "used_by": ["FILE_002"],
+        "status": "installed"
+      },
+      {
+        "dependency_id": "DEP_002",
+        "name": "Spring Boot",
+        "package": "org.springframework.boot:spring-boot",
+        "version": "2.7.0",
+        "scope": "runtime",
+        "used_by": ["FILE_001", "FILE_003", "FILE_005"],
+        "status": "installed"
+      },
+      {
+        "dependency_id": "DEP_003",
+        "name": "JWT Token Library",
+        "package": "com.auth0:java-jwt",
+        "version": "3.18.1",
+        "scope": "runtime",
+        "used_by": ["FILE_001"],
+        "status": "installed"
+      },
+      {
+        "dependency_id": "DEP_004",
+        "name": "JSON Processing",
+        "package": "com.fasterxml.jackson.core:jackson-databind",
+        "version": "2.13.2",
+        "scope": "runtime",
+        "used_by": ["FILE_002", "FILE_004"],
+        "status": "installed"
+      },
+      {
+        "dependency_id": "DEP_005",
+        "name": "JUnit Testing",
+        "package": "junit:junit",
+        "version": "4.13.2",
+        "scope": "test",
+        "used_by": ["FILE_100", "FILE_101"],
+        "status": "installed"
+      }
+    ],
+    "python_dependencies": [
+      {
+        "dependency_id": "DEP_006",
+        "name": "Flask",
+        "package": "flask",
+        "version": "2.1.2",
+        "scope": "runtime",
+        "used_by": ["FILE_050"],
+        "status": "installed"
+      },
+      {
+        "dependency_id": "DEP_007",
+        "name": "Requests",
+        "package": "requests",
+        "version": "2.28.0",
+        "scope": "runtime",
+        "used_by": ["FILE_050"],
+        "status": "installed"
+      }
+    ],
+    "internal_dependencies": [
+      {
+        "dependency_id": "DEP_008",
+        "name": "Utils Module",
+        "package": "com.store.utils",
+        "version": "1.0.0",
+        "used_by": ["FILE_001", "FILE_002", "FILE_003"],
+        "status": "present"
+      }
+    ]
+  },
+
+  "dependency_issues": [
+    {
+      "issue_id": "DEP_ISSUE_001",
+      "severity": "CRITICAL",
+      "type": "Missing Dependency",
+      "title": "Stripe API not declared in pom.xml",
+      "description": "FILE_002 imports com.stripe.api.* but the Stripe dependency is not found in Maven configuration.",
+      "dependency": "DEP_001",
+      "imported_in": ["FILE_002"],
+      "impact": "Compilation error - PaymentProcessor.java will not compile",
+      "solution": "Add to pom.xml: <dependency><groupId>com.stripe</groupId><artifactId>stripe-java</artifactId><version>20.85.0</version></dependency>"
+    },
+    {
+      "issue_id": "DEP_ISSUE_002",
+      "severity": "HIGH",
+      "type": "Version Mismatch",
+      "title": "Jackson databind version mismatch with Spring Boot",
+      "description": "Jackson version 2.13.2 is declared but Spring Boot 2.7.0 expects Jackson 2.13.4+.",
+      "dependency": "DEP_004",
+      "conflicting_with": "DEP_002",
+      "declared_version": "2.13.2",
+      "expected_version": "2.13.4",
+      "imported_in": ["FILE_002", "FILE_004"],
+      "impact": "Runtime errors when processing JSON - potential data loss or corruption",
+      "solution": "Upgrade Jackson to 2.13.4 or later to match Spring Boot requirements"
+    }
+  ],
+
+  "files_analyzed": {
+    "source_files": [
+      {
+        "file_id": "FILE_001",
+        "path": "src/com/store/auth/LoginManager.java",
+        "language": "Java",
+        "lines_of_code": 120,
+        "functions": ["authenticate()", "validateCredentials()", "generateToken()"],
+        "classes": ["LoginManager"],
+        "imports": ["java.util.*", "com.auth0.jwt.*", "com.store.utils.*"],
+        "dependencies_used": ["DEP_002", "DEP_003", "DEP_008"]
+      },
+      {
+        "file_id": "FILE_002",
+        "path": "src/com/store/payment/PaymentProcessor.java",
+        "language": "Java",
+        "lines_of_code": 250,
+        "functions": ["processPayment()", "validateCard()", "sendReceipt()"],
+        "classes": ["PaymentProcessor"],
+        "imports": ["com.stripe.api.*", "com.fasterxml.jackson.databind.*"],
+        "dependencies_used": ["DEP_001", "DEP_004", "DEP_002"]
+      },
+      {
+        "file_id": "FILE_050",
+        "path": "src/gateway.py",
+        "language": "Python",
+        "lines_of_code": 85,
+        "functions": ["api_gateway()", "route_request()"],
+        "classes": [],
+        "imports": ["flask", "requests"],
+        "dependencies_used": ["DEP_006", "DEP_007"]
+      }
+    ],
+    "test_files": [
+      {
+        "file_id": "FILE_100",
+        "path": "tests/com/store/auth/LoginTest.java",
+        "language": "Java",
+        "lines_of_code": 95,
+        "functions": ["testAuthenticate()", "testValidateCredentials()"],
+        "classes": ["LoginTest"],
+        "imports": ["junit.framework.*", "com.store.auth.LoginManager"],
+        "dependencies_used": ["DEP_005"],
+        "is_test_file": true
+      },
+      {
+        "file_id": "FILE_101",
+        "path": "tests/com/store/payment/PaymentTest.java",
+        "language": "Java",
+        "lines_of_code": 120,
+        "functions": ["testProcessPayment()", "testValidateCard()"],
+        "classes": ["PaymentTest"],
+        "imports": ["junit.framework.*", "com.store.payment.PaymentProcessor"],
+        "dependencies_used": ["DEP_005"],
+        "is_test_file": true
+      }
+    ]
+  },
+
+  "call_graph": {
+    "authenticate()": {
+      "defined_in": "FILE_001",
+      "calls": [
+        {
+          "function": "validateCredentials()",
+          "file": "FILE_001",
+          "line": 42,
+          "status": "defined"
+        },
+        {
+          "function": "generateToken()",
+          "file": "FILE_001",
+          "line": 50,
+          "status": "defined"
+        }
+      ]
+    },
+    "processPayment()": {
+      "defined_in": "FILE_002",
+      "calls": [
+        {
+          "function": "validateCard()",
+          "file": "FILE_002",
+          "line": 85,
+          "status": "defined"
+        },
+        {
+          "function": "sendReceipt()",
+          "file": "FILE_002",
+          "line": 100,
+          "status": "undefined"
+        }
+      ]
+    }
+  },
+
+  "issues": [
+    {
+      "issue_id": "ISSUE_001",
+      "severity": "CRITICAL",
+      "type": "Undefined Function Call",
+      "title": "sendReceipt() is called but not defined",
+      "description": "Function processPayment() calls sendReceipt() at line 100, but sendReceipt() is not defined in FILE_002 or any imported file.",
+      "affected_file": "FILE_002",
+      "affected_function": "processPayment()",
+      "affected_line": 100,
+      "code_snippet": "sendReceipt(transactionId, userEmail);  // <- sendReceipt not found",
+      "linked_files": ["FILE_002"],
+      "related_dependencies": [],
+      "impact": "Runtime error - application will crash when processPayment() tries to call sendReceipt()",
+      "possible_causes": [
+        "Function was never implemented",
+        "Function exists in different file but not imported",
+        "Function was deleted but call wasn't removed"
+      ],
+      "suggested_action": "Either implement sendReceipt() in FILE_002 or import it from the correct file"
+    },
+    {
+      "issue_id": "ISSUE_002",
+      "severity": "HIGH",
+      "type": "Broken Data Flow",
+      "title": "validateCard() return value is ignored",
+      "description": "Function validateCard() is called at line 85 in processPayment(), but the return value is never checked.",
+      "affected_file": "FILE_002",
+      "affected_function": "processPayment()",
+      "affected_line": 85,
+      "code_snippet": "validateCard(cardDetails);  // <- Return value ignored",
+      "linked_files": ["FILE_002"],
+      "related_dependencies": [],
+      "impact": "Invalid payments may be processed - security/business logic error",
+      "possible_causes": [
+        "Developer forgot to check return value",
+        "Return value handling was removed during refactoring"
+      ],
+      "suggested_action": "Add conditional check: if(!validateCard(cardDetails)) { return false; }"
+    },
+    {
+      "issue_id": "ISSUE_003",
+      "severity": "MEDIUM",
+      "type": "Dead Code",
+      "title": "Function logoutUser() is never called",
+      "description": "Function logoutUser() is defined in FILE_001 but never called anywhere in the codebase.",
+      "affected_file": "FILE_001",
+      "affected_function": "logoutUser()",
+      "affected_line": 150,
+      "code_snippet": "public void logoutUser() { ... }",
+      "linked_files": [],
+      "related_dependencies": [],
+      "impact": "Unused code increases maintenance burden",
+      "possible_causes": [
+        "Feature was implemented but never integrated",
+        "Call was removed during refactoring but function wasn't deleted"
+      ],
+      "suggested_action": "Either integrate logoutUser() into your auth flow or remove the dead function"
+    }
+  ],
+
+  "test_issues": [
+    {
+      "issue_id": "TEST_ISSUE_001",
+      "severity": "MEDIUM",
+      "type": "Test Setup Error",
+      "title": "testAuthenticate() calls undefined setupMockUser()",
+      "description": "Test method testAuthenticate() in FILE_100 calls setupMockUser() which is not defined in the test class.",
+      "affected_file": "FILE_100",
+      "affected_function": "testAuthenticate()",
+      "affected_line": 25,
+      "code_snippet": "setupMockUser();  // <- Method not defined",
+      "linked_files": ["FILE_100"],
+      "impact": "Test will fail at runtime - test coverage is broken",
+      "suggested_action": "Define setupMockUser() method or import from test utilities"
+    }
+  ],
+
+  "summary": {
+    "total_issues": 3,
+    "critical_issues": 1,
+    "high_issues": 1,
+    "medium_issues": 1,
+    "total_dependency_issues": 2,
+    "critical_dependency_issues": 1,
+    "high_dependency_issues": 1,
+    "total_test_issues": 1,
+    "test_analysis_included": true,
+    "overall_health": "NEEDS ATTENTION",
+    "dependency_health": "RISKY",
+    "test_health": "NEEDS FIXING",
+    "top_priorities": [
+      "FIX CRITICAL: sendReceipt() is undefined - FILE_002 will crash",
+      "FIX CRITICAL: Install missing Stripe dependency",
+      "FIX HIGH: Jackson version mismatch - upgrade to 2.13.4",
+      "FIX HIGH: Ignore return value of validateCard() - security issue",
+      "REVIEW: Remove dead code (logoutUser) or integrate it"
+    ],
+    "recommendation": "1) Install Stripe dependency and fix sendReceipt(), 2) Upgrade Jackson, 3) Fix JWT library compatibility, 4) Add validation checks for payment processing"
+  }
+}
